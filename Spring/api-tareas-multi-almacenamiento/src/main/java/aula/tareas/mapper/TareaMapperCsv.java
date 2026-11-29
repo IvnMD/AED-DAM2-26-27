@@ -4,15 +4,26 @@ import aula.tareas.entity.TareaEntityCsv;
 import aula.tareas.modelo.Tarea;
 
 public final class TareaMapperCsv {
-    private TareaMapperCsv() {}
+    private TareaMapperCsv() {
+    }
 
     public static TareaEntityCsv toEntity(Tarea tarea) {
-        // TODO: Convertir al tipo de destino.
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return new TareaEntityCsv(
+                tarea.identificador(),
+                tarea.nombre()
+
+//                TareaEntityCsv entidad = new TareaEntityCsv();   Si usasemos el constructor vacio en vez
+//                entidad.setIdTarea(tarea.identificador());       de usar el constructor parametrico
+//                entidad.setNombreTarea(tarea.nombre());          deberiamos usar esta forma
+//                return new TareaEntityCsv();
+        );
     }
 
     public static Tarea toDomain(TareaEntityCsv entity) {
-        // TODO: Convertir al tipo de destino.
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return new Tarea(
+                entity.getIdTarea(),
+                entity.getNombreTarea()
+        );
+
     }
 }

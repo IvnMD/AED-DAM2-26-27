@@ -3,7 +3,6 @@ package aula.tareas.modelo;
 public record Tarea(Long identificador, String nombre) {
 
 
-
     public Tarea(Long identificador, String nombre) {
         this.identificador = identificador;
         this.nombre = nombre;
