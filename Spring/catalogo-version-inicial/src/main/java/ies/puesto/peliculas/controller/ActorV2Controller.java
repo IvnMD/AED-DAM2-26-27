@@ -38,7 +38,7 @@ public class ActorV2Controller {
     @ApiResponse(responseCode = "404", description = "Recurso inexistente", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @DeleteMapping("/{idActor}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void eliminar(@PathVariable @Pattern(regexp = "[A-Za-z0-9-]{1,32}") String idActor) {
+    public void eliminar(@PathVariable @Pattern(regexp = "[A-Za-z0-9]{1,32}") String idActor) {  // ANTES TENIA  "[A-Za-z0-9-]{1,32}"
         servicio.eliminar(idActor);
     }
 
@@ -48,7 +48,7 @@ public class ActorV2Controller {
     @ApiResponse(responseCode = "400", description = "Petición inválida", content = @Content(mediaType = "application/json", schema = @Schema(type = "object")))
     @ApiResponse(responseCode = "404", description = "Recurso inexistente", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @PutMapping("/{idActor}")
-    public ActorResponse editar(@PathVariable @Pattern(regexp = "[A-Za-z0-9-]{1,32}") String idActor,
+    public ActorResponse editar(@PathVariable @Pattern(regexp = "[A-Za-z0-9]{1,32}") String idActor, // ANTES TENIA  "[A-Za-z0-9-]{1,32}"
        @Valid @RequestBody ActorEdicionRequest peticion) {
     Actor actor = servicio.editar(idActor, ActorMapper.toDomain(peticion));
     return ActorMapper.toApi(actor);
