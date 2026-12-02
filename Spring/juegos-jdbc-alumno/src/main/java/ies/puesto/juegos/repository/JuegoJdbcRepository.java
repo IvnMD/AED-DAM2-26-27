@@ -1,17 +1,37 @@
 package ies.puesto.juegos.repository;
 
+import ies.puesto.juegos.mapper.JuegoEntityMapper;
+import ies.puesto.juegos.mapper.JuegoRowMapper;
 import ies.puesto.juegos.model.Juego;
 import ies.puesto.juegos.model.NuevoJuego;
 import ies.puesto.juegos.model.ResumenCategoria;
+import ies.puesto.juegos.repository.entity.JuegoEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 public class JuegoJdbcRepository implements JuegoRepository {
-    
+
+    private final JdbcTemplate jdbcTemplate;
+    private final JuegoRowMapper rowMapper;
+    private final JuegoEntityMapper entityMapper;
+
+
+    public JuegoJdbcRepository(JdbcTemplate jdbcTemplate, JuegoRowMapper rowMapper, JuegoEntityMapper entityMapper) {
+        this.jdbcTemplate = jdbcTemplate;
+        this.rowMapper = rowMapper;
+        this.entityMapper = entityMapper;
+    }
+
+
     @Override
     public List<Juego> listar() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        List<Juego> juegos = new ArrayList<>();
+        return jdbcTemplate.query("SELECT id, nombre, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos ORDER BY id", rowMapper)
+                .stream().map(JuegoEntityMapper::toDomain).toList();
+
     }
 
     @Override
