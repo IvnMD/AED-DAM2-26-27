@@ -71,7 +71,15 @@ public class JuegoJdbcController {
     public ResponseEntity<?> actualizar(
             @PathVariable("id") long id,
             @RequestBody JuegoRequest request) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        DatosJuego datos = JuegoApiMapper.toDomain(request);
+        Optional<Juego> juegoOptional = juegoService.actualizar(id,datos);
+//        juegoService.actualizar(id,JuegoApiMapper.toDomain(request)); LO DE ARRIBA EN UNA LINEA
+        if(juegoOptional.isEmpty()) {
+            return ResponseEntity.of(Optional.empty());
+        }
+        JuegoResponse juegoResponse = JuegoApiMapper.toApi(juegoOptional.get());
+        return ResponseEntity.of(Optional.of(juegoResponse));
+
     }
 
     @DeleteMapping("/{id}")

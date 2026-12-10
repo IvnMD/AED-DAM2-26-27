@@ -6,11 +6,13 @@ import ies.puesto.juegos.model.DatosJuego;
 import ies.puesto.juegos.model.Juego;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
 
 @Repository("juegoJpaRepository")
+@Transactional (readOnly=true)
 public class JuegoJpaRepository implements IJuegoRepository {
 
     @Autowired
@@ -38,24 +40,39 @@ public class JuegoJpaRepository implements IJuegoRepository {
         return Optional.of(juego);
     }
 
+    @Transactional (readOnly=false)
     @Override
     public long crear(DatosJuego datos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        JuegoEntityOrm entity = JuegoEntityOrmMapper.toEntity(datos);
+        entity= jpaSpring.saveAndFlush(entity);
+        return entity.getIdFila();
+
     }
 
+    @Transactional (readOnly=false)
     @Override
     public Optional<Juego> actualizar(long id, DatosJuego datos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        if(buscarPorId(id).equals(Optional.empty())) {
+            return Optional.empty();
+        }
+        JuegoEntityOrm entity = JuegoEntityOrmMapper.toEntity(datos);
+        entity.setIdFila(id);
+        jpaSpring.saveAndFlush(entity);
+        Juego juego = JuegoEntityOrmMapper.toDomain(entity);
+        return Optional.of(juego);
     }
 
+    @Transactional (readOnly=false)
     @Override
     public boolean eliminar(long id) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        jpaSpring.deleteById(id);
+        return !jpaSpring.existsById(id);
     }
 
     @Override
     public List<Juego> buscarPorNombre(String texto) {
-        List<JuegoEntityOrm> listEntityOrm = jpaSpring.findByNombreFila(texto);
+//        List<JuegoEntityOrm> listEntityOrm = jpaSpring.findByNombreFila(texto);
+        List<JuegoEntityOrm> listEntityOrm = jpaSpring.findByNombre(texto);
         return listEntityOrm.stream().map(JuegoEntityOrmMapper::toDomain).toList();
     }
 
