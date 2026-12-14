@@ -10,11 +10,13 @@ public final class TallerEntityMapper {
     }
 
     public static TallerEntity toEntity(DatosTaller datos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return new TallerEntity(datos.nombreSolicitado(), datos.categoriaSolicitada(), datos.precioSolicitado(),
+                datos.minParticipantesSolicitado(), datos.maxParticipantesSolicitado(), datos.duracionSolicitada());
     }
 
     public static Taller toDomain(TallerEntity entity) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return new Taller(entity.getId(),entity.getNombre(), entity.getCategoria(), entity.getPrecioCentimos(), entity.getMinParticipantes(),
+                entity.getMaxParticipantes(), entity.getDuracionMinutos());
     }
 
     public static void actualizarEntidad(TallerEntity entidad, DatosTaller datos) {
