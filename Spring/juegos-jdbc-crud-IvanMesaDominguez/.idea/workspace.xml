@@ -6,13 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="648ef54f-1601-4e2b-9857-34fe6801cfc5" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../juegos-orm-crud-alumno-v2/data/juegos.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/../juegos-orm-crud-alumno-v2/data/juegos.sqlite3" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../juegos-orm-crud-alumno-v2/src/main/java/ies/puesto/juegos/controller/JuegoJdbcController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../juegos-orm-crud-alumno-v2/src/main/java/ies/puesto/juegos/controller/JuegoJdbcController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../juegos-orm-crud-alumno-v2/src/main/java/ies/puesto/juegos/entity/JuegoEntityOrm.java" beforeDir="false" afterPath="$PROJECT_DIR$/../juegos-orm-crud-alumno-v2/src/main/java/ies/puesto/juegos/entity/JuegoEntityOrm.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../juegos-orm-crud-alumno-v2/src/main/java/ies/puesto/juegos/mapper/JuegoEntityMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/../juegos-orm-crud-alumno-v2/src/main/java/ies/puesto/juegos/mapper/JuegoEntityMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../juegos-orm-crud-alumno-v2/src/main/java/ies/puesto/juegos/mapper/JuegoEntityOrmMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/../juegos-orm-crud-alumno-v2/src/main/java/ies/puesto/juegos/mapper/JuegoEntityOrmMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../juegos-orm-crud-alumno-v2/src/main/java/ies/puesto/juegos/repository/IJuegoJpaSpringRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/../juegos-orm-crud-alumno-v2/src/main/java/ies/puesto/juegos/repository/IJuegoJpaSpringRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../juegos-orm-crud-alumno-v2/src/main/java/ies/puesto/juegos/repository/JuegoJpaRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/../juegos-orm-crud-alumno-v2/src/main/java/ies/puesto/juegos/repository/JuegoJpaRepository.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

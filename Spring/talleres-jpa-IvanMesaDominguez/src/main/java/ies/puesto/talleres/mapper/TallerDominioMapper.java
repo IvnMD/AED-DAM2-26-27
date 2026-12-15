@@ -8,7 +8,7 @@ public final class TallerDominioMapper {
     }
 
     public static Taller aTaller(long id, DatosTaller datos) {
-        return new Taller(id, datos.nombreSolicitado(), datos.categoriaSolicitada(), datos.minParticipantesSolicitado(),
+        return new Taller(id, datos.nombreSolicitado(), datos.categoriaSolicitada(), datos.precioSolicitado(),
                 datos.minParticipantesSolicitado(), datos.maxParticipantesSolicitado(), datos.duracionSolicitada());
     }
 }

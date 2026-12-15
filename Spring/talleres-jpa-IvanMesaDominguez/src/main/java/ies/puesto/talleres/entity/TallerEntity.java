@@ -7,22 +7,29 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+@Entity
+@Table(name = "talleres")
 public class TallerEntity {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String nombre;
-
     private String categoria;
 
+    @Column(name = "precio_centimos")
     private int precioCentimos;
 
+    @Column(name = "min_participantes")
     private int minParticipantes;
 
+    @Column(name = "max_participantes")
     private int maxParticipantes;
 
-
+    @Column(name = "duracion_minutos")
     private int duracionMinutos;
+
 
     protected TallerEntity() {
     }
