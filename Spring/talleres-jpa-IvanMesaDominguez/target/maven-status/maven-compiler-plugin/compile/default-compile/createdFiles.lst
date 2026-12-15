@@ -11,5 +11,6 @@ ies/puesto/talleres/service/TallerService.class
 ies/puesto/talleres/entity/TallerEntity.class
 ies/puesto/talleres/repository/ITallerRepository.class
 ies/puesto/talleres/model/Taller.class
+ies/puesto/talleres/controller/ApiExceptionHandler.class
 ies/puesto/talleres/mapper/TallerApiMapper.class
 ies/puesto/talleres/model/DatosTaller.class
