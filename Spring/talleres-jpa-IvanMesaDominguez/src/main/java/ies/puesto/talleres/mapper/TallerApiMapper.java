@@ -10,11 +10,8 @@ public final class TallerApiMapper {
     }
 
     public static DatosTaller toDomain(TallerRequest request) {
-        if (request == null
-                || request.precioCentimos() == null
-                || request.minParticipantes() == null
-                || request.maxParticipantes() == null
-                || request.duracionMinutos() == null) {
+        if (request == null || request.precioCentimos() == null || request.minParticipantes() == null
+                || request.maxParticipantes() == null || request.duracionMinutos() == null) {
             throw new IllegalArgumentException("Todos los campos del taller son obligatorios");
         }
         return new DatosTaller(

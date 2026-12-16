@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Optional;
 
-@Repository
+@Repository("tallerJpaRepository")
 public class TallerJpaRepository implements ITallerRepository {
 
     private final TallerSpringDataRepository entidades;
@@ -51,6 +51,7 @@ public class TallerJpaRepository implements ITallerRepository {
     }
 
     @Override
+    @Transactional
     public boolean eliminar(long id) {
         return entidades.eliminarPorId(id) > 0;
     }

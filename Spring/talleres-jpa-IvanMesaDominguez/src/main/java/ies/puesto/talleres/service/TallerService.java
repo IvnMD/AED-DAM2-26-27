@@ -1,14 +1,16 @@
 package ies.puesto.talleres.service;
 
+import ies.puesto.talleres.mapper.TallerDominioMapper;
 import ies.puesto.talleres.model.DatosTaller;
 import ies.puesto.talleres.model.Taller;
 import ies.puesto.talleres.repository.ITallerRepository;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
-@Service
+@Service("tallerService")
 public class TallerService implements ITallerService {
 
     private final ITallerRepository repository;
@@ -30,15 +32,7 @@ public class TallerService implements ITallerService {
     @Override
     public Taller crear(DatosTaller datos) {
         long id = repository.crear(datos);
-        return new Taller(
-                id,
-                datos.nombreSolicitado(),
-                datos.categoriaSolicitada(),
-                datos.precioSolicitado(),
-                datos.minParticipantesSolicitado(),
-                datos.maxParticipantesSolicitado(),
-                datos.duracionSolicitada()
-        );
+        return TallerDominioMapper.aTaller(id, datos);
     }
 
     @Override

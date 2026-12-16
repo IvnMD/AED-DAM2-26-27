@@ -54,5 +54,4 @@ public class Taller {
         return minutosDeSesion;
     }
 
-
 }
